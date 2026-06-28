@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard | {{ project_title }}{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-grid-1x2"></i> Interactive Dashboard</span>
+        <h1 class="page-header-title">Food Ordering Behaviour Dashboard</h1>
+        <p class="page-header-subtitle">
+            An interactive Tableau dashboard summarising cuisine trends, order value,
+            ratings and delivery performance across 50,000 orders. Filter, hover and
+            drill in directly below.
+        </p>
+    </div>
+</section>
+
+<section class="section section-dashboard-embed">
+    <div class="container">
+        <div class="viz-frame">
+            <div class="viz-frame-header">
+                <span class="viz-frame-dot"></span>
+                <span class="viz-frame-dot"></span>
+                <span class="viz-frame-dot"></span>
+                <span class="viz-frame-label">Dashboard1 — FoodOrderingBehaviourandConsumerTrends</span>
+                <a class="viz-frame-link" href="{{ tableau_dashboard_url }}" target="_blank" rel="noopener">
+                    Open in Tableau Public <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+            <div class="viz-frame-body">
+                <div id="tableauDashboardContainer" class="tableau-container">
+                    <noscript>
+                        <p>JavaScript is required to view this embedded dashboard.
+                        <a href="{{ tableau_dashboard_url }}" target="_blank" rel="noopener">Open it directly on Tableau Public</a>.</p>
+                    </noscript>
+                </div>
+                <div class="viz-loading" id="dashboardLoading">
+                    <div class="spinner-border" role="status"></div>
+                    <span>Loading dashboard…</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="viz-fallback-note">
+            <i class="bi bi-info-circle"></i>
+            If the dashboard does not load (for example, due to network restrictions),
+            view it directly on
+            <a href="{{ tableau_dashboard_url }}" target="_blank" rel="noopener">Tableau Public</a>.
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Tableau JavaScript Embed API v3 -->
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const vizUrl = "{{ tableau_dashboard_url.split('?')[0] }}";
+        const container = document.getElementById('tableauDashboardContainer');
+        const loadingEl = document.getElementById('dashboardLoading');
+
+        try {
+            const vizElement = document.createElement('tableau-viz');
+            vizElement.id = 'tableauDashboardViz';
+            vizElement.src = vizUrl;
+            vizElement.toolbar = 'bottom';
+            vizElement.setAttribute('width', '100%');
+            vizElement.setAttribute('height', '900');
+            vizElement.setAttribute('hide-tabs', '');
+
+            vizElement.addEventListener('firstinteractive', function () {
+                if (loadingEl) loadingEl.style.display = 'none';
+            });
+
+            container.appendChild(vizElement);
+
+            // Safety timeout: hide the loading spinner even if the event
+            // doesn't fire (e.g. slow network), so the UI never looks stuck.
+            setTimeout(function () {
+                if (loadingEl) loadingEl.style.display = 'none';
+            }, 6000);
+        } catch (err) {
+            if (loadingEl) loadingEl.style.display = 'none';
+            console.error('Tableau embed failed to initialise:', err);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{% block title %}Story | {{ project_title }}{% endblock %}
+{% block body_class %}page-story{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-journal-richtext"></i> Data Story</span>
+        <h1 class="page-header-title">The Story Behind the Orders</h1>
+        <p class="page-header-subtitle">
+            A guided narrative walkthrough of the dataset — from customer demographics
+            and cuisine trends to ratings and delivery experience — built as a Tableau
+            Story.
+        </p>
+    </div>
+</section>
+
+<section class="section section-dashboard-embed">
+    <div class="container">
+        <div class="viz-frame">
+            <div class="viz-frame-header">
+                <span class="viz-frame-dot"></span>
+                <span class="viz-frame-dot"></span>
+                <span class="viz-frame-dot"></span>
+                <span class="viz-frame-label">Story1 — FoodOrderingBehaviourandConsumerTrends</span>
+                <a class="viz-frame-link" href="{{ tableau_story_url }}" target="_blank" rel="noopener">
+                    Open in Tableau Public <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+            <div class="viz-frame-body">
+                <div id="tableauStoryContainer" class="tableau-container">
+                    <noscript>
+                        <p>JavaScript is required to view this embedded story.
+                        <a href="{{ tableau_story_url }}" target="_blank" rel="noopener">Open it directly on Tableau Public</a>.</p>
+                    </noscript>
+                </div>
+                <div class="viz-loading" id="storyLoading">
+                    <div class="spinner-border" role="status"></div>
+                    <span>Loading story…</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="viz-fallback-note">
+            <i class="bi bi-info-circle"></i>
+            If the story does not load (for example, due to network restrictions),
+            view it directly on
+            <a href="{{ tableau_story_url }}" target="_blank" rel="noopener">Tableau Public</a>.
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- Tableau JavaScript Embed API v3 -->
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const vizUrl = "{{ tableau_story_url.split('?')[0] }}";
+        const container = document.getElementById('tableauStoryContainer');
+        const loadingEl = document.getElementById('storyLoading');
+
+        try {
+            const vizElement = document.createElement('tableau-viz');
+            vizElement.id = 'tableauStoryViz';
+            vizElement.src = vizUrl;
+            vizElement.toolbar = 'bottom';
+            vizElement.setAttribute('width', '100%');
+            vizElement.setAttribute('height', '900');
+            vizElement.setAttribute('hide-tabs', '');
+
+            vizElement.addEventListener('firstinteractive', function () {
+                if (loadingEl) loadingEl.style.display = 'none';
+            });
+
+            container.appendChild(vizElement);
+
+            setTimeout(function () {
+                if (loadingEl) loadingEl.style.display = 'none';
+            }, 6000);
+        } catch (err) {
+            if (loadingEl) loadingEl.style.display = 'none';
+            console.error('Tableau embed failed to initialise:', err);
+        }
+    });
+</script>
+{% endblock %}

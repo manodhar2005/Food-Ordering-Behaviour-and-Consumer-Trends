@@ -1,0 +1,310 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ project_title }} | Analytics Project{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" id="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="eyebrow"><i class="bi bi-bar-chart-line"></i> Data Analytics Project</span>
+                <h1 class="hero-title">
+                    Food Ordering Behaviour <span class="text-accent">&amp; Consumer Trends</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A structured analysis of choices and habits — decoding how 50,000
+                    customers order, what they choose, and why, across cuisines, cities,
+                    moods and mealtimes.
+                </p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary-cta">
+                        Explore Dashboard <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#overview" class="btn btn-ghost-cta">
+                        Project Overview
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-panel">
+                    <div class="hero-panel-header">
+                        <span class="hero-panel-dot"></span>
+                        <span class="hero-panel-dot"></span>
+                        <span class="hero-panel-dot"></span>
+                        <span class="hero-panel-label">dataset_overview.log</span>
+                    </div>
+                    <div class="hero-panel-body">
+                        <div class="readout-row">
+                            <span class="readout-label">records</span>
+                            <span class="readout-value counter" data-target="50000">0</span>
+                        </div>
+                        <div class="readout-row">
+                            <span class="readout-label">features</span>
+                            <span class="readout-value counter" data-target="19">0</span>
+                        </div>
+                        <div class="readout-row">
+                            <span class="readout-label">missing_values</span>
+                            <span class="readout-value readout-ok">0</span>
+                        </div>
+                        <div class="readout-row">
+                            <span class="readout-label">duplicate_rows</span>
+                            <span class="readout-value readout-ok">0</span>
+                        </div>
+                        <div class="readout-row">
+                            <span class="readout-label">status</span>
+                            <span class="readout-value readout-status"><i class="bi bi-check-circle-fill"></i> validated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= PROJECT OVERVIEW ============================= -->
+<section class="section section-overview" id="overview">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <span class="section-eyebrow">Project Overview</span>
+                <h2 class="section-title">Understanding how food ordering decisions actually happen</h2>
+                <p class="section-text">
+                    Online food ordering generates a continuous stream of behavioural data —
+                    every order captures who ordered, what they chose, when, and how they felt
+                    about it. This project structures that stream into a single analytical
+                    view of <strong>Food Ordering Behaviour and Consumer Trends</strong>,
+                    examining the patterns that connect cuisine choice, meal timing, mood,
+                    hunger level, company, weather and delivery experience to customer
+                    satisfaction and repeat ordering.
+                </p>
+                <p class="section-text">
+                    The purpose is straightforward: move past surface-level order counts and
+                    into the structural drivers of ordering behaviour — which cuisines retain
+                    customers, which conditions raise or lower ratings, and where delivery
+                    friction quietly erodes loyalty.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="overview-cards">
+                    <div class="overview-card">
+                        <div class="overview-card-icon"><i class="bi bi-bullseye"></i></div>
+                        <h5>Purpose</h5>
+                        <p>Translate 50,000 raw order records into clear, structured behavioural patterns that explain <em>why</em> customers order the way they do.</p>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-card-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h5>Importance</h5>
+                        <p>Behavioural context — mood, hunger, company, weather — is rarely analysed alongside transactional data. Combining both surfaces insight that order counts alone miss.</p>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-card-icon"><i class="bi bi-briefcase"></i></div>
+                        <h5>Business Use</h5>
+                        <p>Findings support menu strategy, delivery-fee design, cuisine promotion, and retention efforts for food delivery and restaurant platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= OBJECTIVES ============================= -->
+<section class="section section-objectives">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">Objectives</span>
+            <h2 class="section-title">What this analysis sets out to answer</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="objective-card">
+                    <div class="objective-icon"><i class="bi bi-people"></i></div>
+                    <h5>Understand Customer Behaviour</h5>
+                    <p>Examine how age, city, mood, hunger level and company shape ordering decisions across the customer base.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="objective-card">
+                    <div class="objective-icon"><i class="bi bi-egg-fried"></i></div>
+                    <h5>Analyse Cuisine Preferences</h5>
+                    <p>Identify which cuisines and restaurant types dominate ordering volume, and how preference shifts by context.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="objective-card">
+                    <div class="objective-icon"><i class="bi bi-star"></i></div>
+                    <h5>Study Ratings &amp; Satisfaction</h5>
+                    <p>Determine which factors — delivery time, order value, discounts — correlate most strongly with rating given.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="objective-card">
+                    <div class="objective-icon"><i class="bi bi-clock-history"></i></div>
+                    <h5>Identify Ordering Patterns</h5>
+                    <p>Map ordering activity across order time, day type and weather conditions to reveal demand patterns.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="objective-card">
+                    <div class="objective-icon"><i class="bi bi-arrow-repeat"></i></div>
+                    <h5>Evaluate Repeat Ordering</h5>
+                    <p>Assess what distinguishes repeat customers from one-time orders, and what drives long-term retention.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="objective-card">
+                    <div class="objective-icon"><i class="bi bi-lightbulb"></i></div>
+                    <h5>Generate Business Recommendations</h5>
+                    <p>Convert behavioural findings into practical recommendations for platforms, restaurants and delivery teams.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= DATASET ============================= -->
+<section class="section section-dataset">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <span class="section-eyebrow">The Dataset</span>
+                <h2 class="section-title">A clean, structured foundation</h2>
+                <p class="section-text">
+                    The analysis is built on a single consolidated dataset of online food
+                    orders, engineered to be analysis-ready from the outset — fully
+                    deduplicated, fully populated, and structured for direct use in both
+                    Tableau and exploratory analysis.
+                </p>
+                <p class="section-text">
+                    Each record captures order-level detail — cuisine, restaurant type,
+                    pricing, delivery performance — alongside behavioural context such as
+                    mood, hunger level, company and weather, allowing transactional and
+                    behavioural analysis to sit side by side.
+                </p>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="50000">0</div>
+                            <div class="stat-label">Order Records</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-number counter" data-target="19">0</div>
+                            <div class="stat-label">Structured Features</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-number stat-icon"><i class="bi bi-check-circle"></i></div>
+                            <div class="stat-label">No Missing Values</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="stat-card">
+                            <div class="stat-number stat-icon"><i class="bi bi-check-circle"></i></div>
+                            <div class="stat-label">No Duplicate Records</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-list mt-4">
+                    <h6 class="field-list-title"><i class="bi bi-list-columns-reversed"></i> Dataset Fields</h6>
+                    <div class="field-tags">
+                        <span class="field-tag">Order ID</span>
+                        <span class="field-tag">User ID</span>
+                        <span class="field-tag">Age</span>
+                        <span class="field-tag">City</span>
+                        <span class="field-tag">Order Time</span>
+                        <span class="field-tag">Day Type</span>
+                        <span class="field-tag">Cuisine</span>
+                        <span class="field-tag">Meal Type</span>
+                        <span class="field-tag">Restaurant Type</span>
+                        <span class="field-tag">Order Value</span>
+                        <span class="field-tag">Discount Applied</span>
+                        <span class="field-tag">Delivery Fee</span>
+                        <span class="field-tag">Time Taken to Order</span>
+                        <span class="field-tag">Rating Given</span>
+                        <span class="field-tag">Repeat Order</span>
+                        <span class="field-tag">Mood</span>
+                        <span class="field-tag">Hunger Level</span>
+                        <span class="field-tag">Company</span>
+                        <span class="field-tag">Rainy Weather</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= TECHNOLOGY ============================= -->
+<section class="section section-technology">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow">Technology Stack</span>
+            <h2 class="section-title">Tools behind the analysis</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="tech-card">
+                    <i class="bi bi-bootstrap-fill"></i>
+                    <span>Bootstrap</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="tech-card">
+                    <i class="bi bi-server"></i>
+                    <span>Flask</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="tech-card">
+                    <i class="bi bi-filetype-py"></i>
+                    <span>Python</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="tech-card">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Tableau</span>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="tech-card">
+                    <i class="bi bi-filetype-csv"></i>
+                    <span>CSV</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================= CONCLUSION / CTA ============================= -->
+<section class="section section-cta">
+    <div class="container">
+        <div class="cta-panel">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="cta-title">From 50,000 orders to a structured view of consumer behaviour</h2>
+                    <p class="cta-text">
+                        This project demonstrates how raw transactional data — combined with
+                        behavioural context — can be organised into a coherent analytical
+                        narrative, ready for dashboards, storytelling and business decisions.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url_for('insights') }}" class="btn btn-primary-cta">
+                        View Key Insights <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

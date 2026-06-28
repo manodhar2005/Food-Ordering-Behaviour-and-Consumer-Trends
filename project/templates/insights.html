@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block title %}Key Insights | {{ project_title }}{% endblock %}
+{% block body_class %}page-insights{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-lightbulb"></i> Key Insights</span>
+        <h1 class="page-header-title">What the Data Reveals</h1>
+        <p class="page-header-subtitle">
+            Eight focused readouts drawn from the dashboard and story — covering customer
+            preference, cuisine and meal trends, order economics, delivery performance,
+            ratings, and the business actions they point to.
+        </p>
+    </div>
+</section>
+
+<section class="section section-insights">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="insight-card">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-person-heart"></i></div>
+                        <h5>Customer Preferences</h5>
+                    </div>
+                    <p>
+                        Ordering behaviour varies meaningfully by age group, city and
+                        company — solo orders, family orders and orders placed with
+                        friends each show distinct cuisine and meal-type tendencies,
+                        suggesting customer segments respond to different offers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-egg-fried"></i></div>
+                        <h5>Cuisine Trends</h5>
+                    </div>
+                    <p>
+                        A small set of cuisines accounts for a disproportionate share of
+                        order volume, while several niche cuisines show high ratings
+                        despite lower order counts — a signal of strong but underexposed
+                        demand worth promoting further.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-cup-hot"></i></div>
+                        <h5>Meal Type Analysis</h5>
+                    </div>
+                    <p>
+                        Ordering activity clusters around specific meal types and times
+                        of day, with day type (weekday vs. weekend) shifting the mix of
+                        meal types ordered and the average order value associated with
+                        each.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-cash-coin"></i></div>
+                        <h5>Order Value</h5>
+                    </div>
+                    <p>
+                        Order value rises with party size signals such as company type
+                        and is sensitive to discounts applied — discounted orders trend
+                        toward higher basket sizes, consistent with discount-driven
+                        upsell behaviour.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-truck"></i></div>
+                        <h5>Delivery Analysis</h5>
+                    </div>
+                    <p>
+                        Time taken to order and deliver lengthens under rainy weather
+                        conditions, and delivery fee levels show a measurable relationship
+                        with both order value and the likelihood of a repeat order.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-star-half"></i></div>
+                        <h5>Customer Ratings</h5>
+                    </div>
+                    <p>
+                        Ratings given correlate most closely with delivery speed and
+                        order accuracy expectations — orders placed under high hunger
+                        levels are more sensitive to delivery delays, lowering average
+                        ratings.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card insight-card-highlight">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-graph-up"></i></div>
+                        <h5>Business Insights</h5>
+                    </div>
+                    <p>
+                        Repeat ordering is concentrated among customers who consistently
+                        receive fast delivery and high-rated experiences — retention is
+                        driven more by operational consistency than by discounting
+                        alone.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="insight-card insight-card-highlight">
+                    <div class="insight-card-top">
+                        <div class="insight-icon"><i class="bi bi-flag"></i></div>
+                        <h5>Recommendations</h5>
+                    </div>
+                    <p>
+                        Prioritise delivery-time reliability during high-demand and
+                        rainy-weather windows, promote high-rated niche cuisines to
+                        wider audiences, and target discounts toward occasions linked
+                        to lower repeat-order rates.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================= CONCLUSION ============================= -->
+<section class="section section-conclusion">
+    <div class="container">
+        <div class="conclusion-panel">
+            <span class="section-eyebrow section-eyebrow-light">Conclusion</span>
+            <h2 class="conclusion-title">Behavioural context turns order data into decision-ready insight</h2>
+            <p class="conclusion-text">
+                Across 50,000 orders, this analysis shows that food ordering behaviour is
+                shaped by more than price and proximity — mood, hunger, company and
+                weather all leave a measurable trace on what customers order and how they
+                rate the experience. Read together with delivery and pricing data, these
+                patterns offer a practical foundation for menu strategy, delivery
+                operations, and retention planning across food delivery and restaurant
+                platforms.
+            </p>
+            <div class="conclusion-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary-cta">
+                    Revisit the Dashboard <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="{{ url_for('story') }}" class="btn btn-ghost-cta btn-ghost-cta-dark">
+                    Read the Full Story
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

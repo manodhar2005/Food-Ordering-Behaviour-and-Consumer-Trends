@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ project_title }}{% endblock %}</title>
+    <meta name="description" content="An analytics study of food ordering behaviour across 50,000 orders — cuisine trends, ordering patterns, ratings and delivery performance.">
+
+    <!-- Favicon (inline SVG, no external file needed) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%231255CC%22/><path d=%22M6 16 L10 10 L14 13 L18 7%22 stroke=%22white%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <!-- Fonts: Sora (display), Inter (body), JetBrains Mono (data/stat readouts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Project stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- ============================= NAVBAR ============================= -->
+    <nav class="navbar navbar-expand-lg site-navbar fixed-top" id="siteNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <rect width="24" height="24" rx="6" fill="currentColor"/>
+                        <path d="M6 16 L10 10 L14 13 L18 7" stroke="#F4F7FB" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">FOBCT<span class="brand-text-light">.analytics</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}#overview">Project Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'story' %}active{% endif %}" href="{{ url_for('story') }}">Story</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'insights' %}active{% endif %}" href="{{ url_for('insights') }}">Insights</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-nav-cta" href="{{ url_for('dashboard') }}">
+                            Explore Dashboard <i class="bi bi-arrow-up-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================= PAGE CONTENT ============================= -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5">
+                    <div class="footer-brand">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <rect width="24" height="24" rx="6" fill="currentColor"/>
+                                <path d="M6 16 L10 10 L14 13 L18 7" stroke="#0B1F3A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">FOBCT<span class="brand-text-light">.analytics</span></span>
+                    </div>
+                    <p class="footer-about">
+                        An applied analytics study of food ordering behaviour, built on a
+                        50,000-record dataset spanning cuisines, cities, meal types and
+                        delivery outcomes — translating raw order data into structured,
+                        decision-ready insight.
+                    </p>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <h6 class="footer-heading">Navigate</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('home') }}">Home</a></li>
+                        <li><a href="{{ url_for('home') }}#overview">Project Overview</a></li>
+                        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('story') }}">Story</a></li>
+                        <li><a href="{{ url_for('insights') }}">Insights</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-6">
+                    <h6 class="footer-heading">Dataset Snapshot</h6>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-database"></i> 50,000 order records</li>
+                        <li><i class="bi bi-grid-3x3-gap"></i> 19 structured features</li>
+                        <li><i class="bi bi-check-circle"></i> No missing values</li>
+                        <li><i class="bi bi-check-circle"></i> No duplicate records</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="footerYear"></span> Food Ordering Behaviour &amp; Consumer Trends — Analytics Project.</p>
+                <p class="footer-stack">Built with Python · Flask · Tableau · Bootstrap 5</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <!-- Project script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
